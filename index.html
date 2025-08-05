@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stopwatch — Luxe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 背景のグラデブロブ -->
+  <div class="bg">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+
+  <main class="container">
+    <h1>ストップウォッチ</h1>
+
+    <div class="stopwatch glass" role="group" aria-label="ストップウォッチ">
+      <!-- 円形プログレス（装飾） -->
+      <svg class="progress-ring" viewBox="0 0 220 220" aria-hidden="true">
+        <defs>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#6ea8fe"/>
+            <stop offset="50%" stop-color="#9b6bff"/>
+            <stop offset="100%" stop-color="#ff6bcb"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-bg" cx="110" cy="110" r="100"></circle>
+        <circle id="ringProgress" class="ring-fg" cx="110" cy="110" r="100" filter="url(#glow)"></circle>
+      </svg>
+
+      <div id="display" class="display" aria-live="polite" aria-atomic="true">
+        00:00:00.00
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" class="btn primary">開始</button>
+        <button id="pauseBtn" class="btn" disabled>一時停止</button>
+        <button id="lapBtn" class="btn" disabled>ラップ</button>
+        <button id="resetBtn" class="btn danger" disabled>リセット</button>
+      </div>
+    </div>
+
+    <section class="laps-wrap glass">
+      <h2>ラップ</h2>
+      <ol id="laps" class="laps" aria-live="polite"></ol>
+    </section>
+
+    <p class="hint">ショートカット：<kbd>Space</kbd>=開始/一時停止、<kbd>L</kbd>=ラップ、<kbd>R</kbd>=リセット</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
